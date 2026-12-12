@@ -74,6 +74,13 @@ class HandoffTests(unittest.TestCase):
         self.assertIn(handoff.table_text(issue["evidence"][0]["locator"]), rendered)
         self.assertNotIn(issue["evidence"][0]["excerpt"], rendered)
 
+    def test_review_round_trip_preserves_nested_unicode_and_escaping(self):
+        data = {"scope_note": "甲\n乙", "decisions": [{"reason": '含 " 引号'}, {"evidence": ["页码\\段落"]}],
+                "issues": [], "extra": {"key": None, "flag": True}}
+        self.assertEqual(json.loads(handoff.render_review(data)), data)
+        with self.assertRaises(ValueError):
+            handoff.render_review({"issues": [{"invalid": float("nan")}]})
+
     def test_duplicate_citations_do_not_inflate_evidence(self):
         data = json.loads(self.record.read_bytes())
         evidence = data["records"][0]["evidence"]

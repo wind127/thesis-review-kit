@@ -35,8 +35,9 @@ def load(path):
     require(stat.S_ISREG(info.st_mode) and info.st_size <= limit,
             "请选择 8 MiB 以内的本地 JSON 文件。")
     with path.open("rb") as stream:
-        raw = stream.read(limit + 1)
-    require(len(raw) <= limit, "JSON 文件超出 8 MiB。")
+        # Only allocate the measured size for ordinary small review forms.
+        raw = stream.read(info.st_size + 1)
+    require(len(raw) == info.st_size, "读取时文件大小变化，请重新冻结后再试。")
     try:
         value = json.loads(raw.decode("utf-8-sig"), object_pairs_hook=unique_fields)
     except (UnicodeError, json.JSONDecodeError, RecursionError):
@@ -54,6 +55,21 @@ def table_text(value):
     # Keep manual notes in one cell, including pipes, markup and line breaks.
     value = html.escape(" ".join(value.split()), quote=False)
     return re.sub(r"[\\|\[\]`*_~]", lambda match: f"&#{ord(match[0])};", value)
+
+
+def render_review(review):
+    """One JSON row per decision or issue, with all nested values encoded by json."""
+    def encode(value):
+        return json.dumps(value, ensure_ascii=False, allow_nan=False)
+
+    fields = []
+    for key, value in review.items():
+        if key in ("decisions", "issues") and isinstance(value, list) and value:
+            body = "[\n    " + ",\n    ".join(map(encode, value)) + "\n  ]"
+        else:
+            body = encode(value)
+        fields.append("  " + encode(key) + ": " + body)
+    return ("{\n" + ",\n".join(fields) + "\n}\n").encode("utf-8")
 
 
 def build(run, record):
@@ -139,8 +155,8 @@ def build(run, record):
     summary = dict(fingerprint=fingerprint, issues=len(issue_ids), by_severity=dict(sorted(severity.items())),
                    blocked_rules=list(sorted(
         key for key, value in grouped.items() if value == "BLOCKED")), mappings=links)
-    return summary, {"manifest.json": manifest_bytes, "review.json": (json.dumps(
-        review, indent=2, ensure_ascii=False, allow_nan=False) + "\n").encode(), "recheck.md": ("\n".join(lines) + "\n").encode()}
+    return summary, {"manifest.json": manifest_bytes, "review.json": render_review(review),
+                     "recheck.md": ("\n".join(lines) + "\n").encode()}
 
 
 def main(argv=None):
