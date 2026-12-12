@@ -79,6 +79,15 @@ class HandoffTests(unittest.TestCase):
         self.record.write_text(json.dumps(data), encoding="utf-8")
         self.assertEqual(self.execute()[0], 1)
 
+    def test_conflicting_metadata_for_one_file_cannot_be_handed_off(self):
+        path = self.run_dir / "manifest.json"
+        assets = [dict(path="examples/worked-review.md", sha256=char*64) for char in ("a", "b")]
+        path.write_text(json.dumps(dict(assets=assets)), encoding="utf-8")
+        self.review["manifest_sha256"] = sha256(path.read_bytes()).hexdigest()
+        self.save_review()
+        self.assertEqual(self.execute()[0], 1)
+        self.assertFalse(self.out.exists())
+
     def test_reject_changes_after_preview(self):
         fingerprint = self.execute()[1]["fingerprint"]
         self.record.write_bytes(self.record.read_bytes() + b" ")

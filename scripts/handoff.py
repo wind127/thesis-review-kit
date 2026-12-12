@@ -62,7 +62,11 @@ def build(run, record):
             and form["format"] == "thesis-review-kit.v1" and text(form["scope_note"])
             and form["review_mode"] == "human-assisted", "需要手工评审范围和实际评审方式。")
     require(isinstance(form["records"], list) and 1 <= len(form["records"]) <= 200, "需要 1 至 200 项记录。")
-    assets = {item["path"] for item in manifest["assets"]}
+    assets = set()
+    for asset in manifest["assets"]:
+        path = asset["path"]
+        require(text(path) and path not in assets, "冻结清单文件路径为空或重复，请重新准备清单。")
+        assets.add(path)
     review.update(scope_note=form["scope_note"], review_mode=form["review_mode"])
     issue_ids, manual_ids, grouped, links = set(), set(), {}, []
     for item in form["records"]:
