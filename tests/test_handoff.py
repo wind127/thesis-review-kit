@@ -70,6 +70,8 @@ class HandoffTests(unittest.TestCase):
         self.assertEqual(result["by_severity"], {issue["issue"]["severity"]: 1})
         self.assertIn("复查 &#124; 分母 第2行 &lt;br&gt;", rendered)
         self.assertIn(gap["reason"], rendered)
+        self.assertIn("待补证", rendered)
+        self.assertIn(handoff.table_text(issue["evidence"][0]["locator"]), rendered)
         self.assertNotIn(issue["evidence"][0]["excerpt"], rendered)
 
     def test_duplicate_citations_do_not_inflate_evidence(self):

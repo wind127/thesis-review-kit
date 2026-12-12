@@ -6,7 +6,9 @@ from hashlib import sha256
 import json
 from pathlib import Path
 import re
+import stat
 import sys
+import unicodedata
 
 
 class HandoffError(ValueError):
@@ -25,9 +27,16 @@ def unique_fields(pairs):
 
 
 def load(path):
-    require(path.is_file() and not path.is_symlink() and path.stat().st_size <= 8 * 1024 * 1024,
+    limit = 8 * 1024 * 1024
+    try:
+        info = path.lstat()
+    except OSError as error:
+        raise HandoffError("请选择可读取的本地 JSON 文件。") from error
+    require(stat.S_ISREG(info.st_mode) and info.st_size <= limit,
             "请选择 8 MiB 以内的本地 JSON 文件。")
-    raw = path.read_bytes()
+    with path.open("rb") as stream:
+        raw = stream.read(limit + 1)
+    require(len(raw) <= limit, "JSON 文件超出 8 MiB。")
     try:
         value = json.loads(raw.decode("utf-8-sig"), object_pairs_hook=unique_fields)
     except (UnicodeError, json.JSONDecodeError, RecursionError):
@@ -37,7 +46,8 @@ def load(path):
 
 
 def text(value):
-    return isinstance(value, str) and bool(value.strip())
+    return isinstance(value, str) and any(
+        not ch.isspace() and unicodedata.category(ch) not in ("Cf", "Cc") for ch in value)
 
 
 def table_text(value):
@@ -120,6 +130,10 @@ def build(run, record):
     for (manual, rule, issue, status), item in zip(links, form["records"]):
         detail = item.get("issue", {})
         action = table_text(detail.get("retest", item["reason"]))
+        if status == "BLOCKED":
+            action = "待补证 · " + action
+        for source in item["evidence"]:
+            action += " · " + table_text(source["path"] + " @ " + source["locator"])
         lines.append(f"| {manual} | {rule} | {issue} | {status} | {detail.get('severity', '—')} | {action} | | | |")
     severity = Counter(issue["severity"] for issue in review["issues"])
     summary = dict(fingerprint=fingerprint, issues=len(issue_ids), by_severity=dict(sorted(severity.items())),
