@@ -1,0 +1,51 @@
+{
+  "format": "thesis-review-kit.v1",
+  "review_mode": "human-assisted",
+  "scope_note": "演练五轮记录中 A 稿的 R1 与 R2。仅复算示例列出的 12 条记录，未核验原始票据、PDF 页面或集合划分。",
+  "records": [
+    {
+      "manual_id": "R1",
+      "rule_id": "R13-04",
+      "evidence_status": "仅核对论文内部",
+      "reason": "合成示例中整批正确数为 9/12，摘要的 87.5% 使用了清晰组分母。",
+      "evidence": [
+        {
+          "path": "examples/worked-review.md",
+          "kind": "text",
+          "locator": "第一轮，A 稿摘要和总结引文",
+          "excerpt": "在测试集上，编号整字段准确率为 87.5%"
+        },
+        {
+          "path": "examples/worked-review.md",
+          "kind": "text",
+          "locator": "第二轮，R1 复算",
+          "excerpt": "清晰组答对 7/8，折痕组答对 2/4，合并后答对 9/12。"
+        }
+      ],
+      "issue": {
+        "id": "I-001",
+        "severity": "S1",
+        "title": "整批准确率误用分组准确率",
+        "location": "A 稿摘要、实验表 3、总结",
+        "description": "清晰组和整批测试集的分母不同，摘要和总结未作区分。",
+        "impact": "读者会把分组结果误解为全体样本的结果。",
+        "recommendation": "列出 9 张正确和 12 张总数，整批结果改为 75.0%。",
+        "retest": "重算 12 行并核对摘要、表 3 合计行和总结。"
+      }
+    },
+    {
+      "manual_id": "R2",
+      "rule_id": "R07-02",
+      "evidence_status": "现有材料不足",
+      "reason": "缺少原始票据编号与训练、测试集合的映射。需补交集合清单后按原票据复核，不能直接认定泄漏。",
+      "evidence": [
+        {
+          "path": "examples/worked-review.md",
+          "kind": "text",
+          "locator": "第二轮，R2 材料边界",
+          "excerpt": "交付的测试输出只有图像编号，没有原始票据编号、训练清单及集合归属。"
+        }
+      ]
+    }
+  ]
+}

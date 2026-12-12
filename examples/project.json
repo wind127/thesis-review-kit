@@ -1,0 +1,9 @@
+{
+  "title": "票据编号识别 · A 稿复核演练",
+  "scope": "仅使用 worked-review.md 中的合成节选，不核验真实论文",
+  "inputs": {
+    "manuscript": [
+      "examples/worked-review.md"
+    ]
+  }
+}
