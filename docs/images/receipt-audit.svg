@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="424" viewBox="0 0 960 424" role="img" aria-labelledby="title desc">
+<title id="title">票据编号识别 · 虚构评审案例 R1</title>
+<desc id="desc">清晰图像正确 7/8，折痕图像正确 2/4。摘要误用了清晰组的准确率，整批应为 9/12。</desc>
+<rect width="960" height="424" fill="#F8F6EF"/>
+<g font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
+<text x="44" y="68" font-size="38" font-weight="700" fill="#132F3F" text-anchor="start">摘要里的 87.5% 算了哪些票据？</text>
+<text x="914" y="66" font-size="24" font-weight="600" fill="#826445" text-anchor="end">R1  /  复算</text>
+<path d="M44 98 H916" stroke="#CFCABA" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="45" y="162" font-size="30" font-weight="600" fill="#132F3F" text-anchor="start">清晰组</text>
+<rect x="184" y="128" width="40" height="46" rx="6" fill="#006654"/>
+<path d="M194 151 l7 8 14 -17" stroke="#F9FFFB" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="236" y="128" width="40" height="46" rx="6" fill="#006654"/>
+<path d="M246 151 l7 8 14 -17" stroke="#F9FFFB" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="288" y="128" width="40" height="46" rx="6" fill="#006654"/>
+<path d="M298 151 l7 8 14 -17" stroke="#F9FFFB" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="340" y="128" width="40" height="46" rx="6" fill="#006654"/>
+<path d="M350 151 l7 8 14 -17" stroke="#F9FFFB" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="392" y="128" width="40" height="46" rx="6" fill="#006654"/>
+<path d="M402 151 l7 8 14 -17" stroke="#F9FFFB" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="444" y="128" width="40" height="46" rx="6" fill="#006654"/>
+<path d="M454 151 l7 8 14 -17" stroke="#F9FFFB" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="496" y="128" width="40" height="46" rx="6" fill="#006654"/>
+<path d="M506 151 l7 8 14 -17" stroke="#F9FFFB" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="548" y="128" width="40" height="46" rx="6" fill="#F4DACC"/>
+<path d="M560 143 l16 16 m-16 0 l16 -16" stroke="#A13E2B" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="691" y="162" font-size="34" font-weight="600" fill="#132F3F" text-anchor="end" font-family="Consolas, 'SFMono-Regular', 'Liberation Mono', monospace">7/8</text>
+<text x="915" y="162" font-size="38" font-weight="700" fill="#132F3F" text-anchor="end">87.5%</text>
+<text x="45" y="240" font-size="30" font-weight="600" fill="#132F3F" text-anchor="start">折痕组</text>
+<rect x="184" y="206" width="40" height="46" rx="6" fill="#006654"/>
+<path d="M194 229 l7 8 14 -17" stroke="#F9FFFB" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="236" y="206" width="40" height="46" rx="6" fill="#F4DACC"/>
+<path d="M248 221 l16 16 m-16 0 l16 -16" stroke="#A13E2B" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="288" y="206" width="40" height="46" rx="6" fill="#006654"/>
+<path d="M298 229 l7 8 14 -17" stroke="#F9FFFB" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="340" y="206" width="40" height="46" rx="6" fill="#F4DACC"/>
+<path d="M352 221 l16 16 m-16 0 l16 -16" stroke="#A13E2B" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="691" y="240" font-size="34" font-weight="600" fill="#132F3F" text-anchor="end" font-family="Consolas, 'SFMono-Regular', 'Liberation Mono', monospace">2/4</text>
+<text x="915" y="240" font-size="38" font-weight="700" fill="#132F3F" text-anchor="end">50.0%</text>
+<rect x="0" y="292" width="960" height="132" rx="0" fill="#132F3F"/>
+<text x="44" y="372" font-size="34" font-weight="700" fill="#FFFFFF" text-anchor="start">整批准确率</text>
+<text x="325" y="372" font-size="40" font-weight="500" fill="#B4D4D3" text-anchor="start" font-family="Consolas, 'SFMono-Regular', 'Liberation Mono', monospace">9 / 12</text>
+<text x="909" y="385" font-size="76" font-weight="700" fill="#ABEBDB" text-anchor="end">75.0%</text>
+</g>
+</svg>
