@@ -8,15 +8,23 @@
 
 [逐条核算 12 张票据](examples/worked-review.md) · [复制评审模板](templates/review-record.md) · [使用首轮提示词](prompts/first-review.md) · [读五轮方案](docs/review-method.md)
 
-## 免安装，先试一份虚构论文
+## 建立自己的评审目录
 
-**一键试用 Prompt**　复制给能访问 GitHub 和本地文件的 AI 助手。只用公开示例，无需上传论文。
+**一键部署 Prompt**　复制给能访问 GitHub 和本地文件的 AI 助手。
 
 ```text
-把 https://github.com/wind127/thesis-review-kit 下载到新目录，用评审模板复算票据示例，列出要改的页码和待补证项。
+按 https://github.com/wind127/thesis-review-kit 的 README 建好我的私有评审目录，核验模板和提示词，缺配置再问我，给我填写入口。
 ```
 
-也可以直接打开[票据示例](examples/worked-review.md)，对照 12 行标注和输出。核对结果时，分清下面两条意见。
+这是 Markdown 工具包，无需安装 Skill、Python 或配置密钥。手动使用或交给助手部署，步骤相同。
+
+1. 在公开仓库之外新建本地私有目录 `my-checklist`。已有同名目录就换新目录，不覆盖已有评审记录。
+2. 将[评审记录模板](templates/review-record.md)和[首轮提示词](prompts/first-review.md)分别另存为 `review-record.md` 和 `first-review.md`。确认前者有五轮空表，后者能打开，返回两个文件的路径。
+3. 打开 `review-record.md`，从论文编号、受评日期和第一项贡献开始填写。[按五轮评审](#从一次评审开始)时再指定允许使用的稿件。部署期间不查找或上传论文。
+
+### 可选练习
+
+打开[票据示例](examples/worked-review.md)，对照 12 行标注和输出。核对结果时，分清下面两条意见。
 
 | 记录 | 能确定什么 | 下一步 |
 |---|---|---|
@@ -26,7 +34,7 @@
 ## 从一次评审开始
 
 1. 准备待评 PDF，记下版本和日期。只有 PDF 时可先检查论文内部是否一致。
-2. 复制一份[评审记录模板](templates/review-record.md)，填入稿件版本、PDF 页码与印刷页码。选择一项主要贡献，记录摘要原句、支撑它的表或段，以及比较条件。
+2. 在自己的 `review-record.md` 中填入稿件版本、PDF 页码与印刷页码。选择一项主要贡献，记录摘要原句、支撑它的表或段，以及比较条件。
 3. 手工评阅或把[首轮评审提示词](prompts/first-review.md)和论文交给获准读取材料的助手。涉及实验数值时，可再提供对应配置、日志或统计结果。
 4. 按[五轮实施方案](docs/review-method.md)扩展到全文。修订后，用同一条记录回查新页码和相关图表，记录关闭意见的依据。
 
