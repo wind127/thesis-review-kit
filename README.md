@@ -1,75 +1,75 @@
-# 硕士学位论文评审工具包 · Thesis Review Kit
+# Thesis Review Kit
 
-**摘要写着 87.5%，实验表里也找得到。为什么送审前还得改成 75.0%？**
+**The abstract says 87.5%, and that number is in the results table. Why should it be 75.0% before submission?**
 
-理工科硕士生自查或互审中文论文时，哪怕只有一份 PDF，也能用五轮评审模板把“数据有问题”写成可复查的意见，列明哪句结论、哪张表和哪几页要一起改。
+[简体中文](README.zh-CN.md) · [Check all 12 receipts](examples/worked-review.md) · [Copy the review template](templates/review-record.md) · [Use the first-pass prompt](prompts/first-review.md) · [Read the five-pass method](docs/review-method.md)
 
-[![票据识别复算。清晰组 7 张正确，共 8 张。折痕组 2 张正确，共 4 张。整批 9 张正确，共 12 张，准确率为 75.0%。](docs/images/receipt-audit.svg)](examples/worked-review.md)
+Reviewing a Chinese master's thesis in science or engineering, your own or a peer's? Even with just a PDF, you can turn “the numbers look wrong” into a finding someone can verify. The five-pass template records which claim, table and pages need to change together.
 
-[逐条核算 12 张票据](examples/worked-review.md) · [复制评审模板](templates/review-record.md) · [使用首轮提示词](prompts/first-review.md) · [读五轮方案](docs/review-method.md)
+[![Receipt recognition audit. The model got 7 of 8 clear receipts and 2 of 4 creased receipts right, for 9 of 12 overall or 75.0% accuracy.](docs/images/receipt-audit.svg)](examples/worked-review.md)
 
-## 建立自己的评审目录
+## Create a private review folder
 
-**一键部署 Prompt**　复制给能访问 GitHub 和本地文件的 AI 助手。
+**Give this prompt to an assistant with access to GitHub and local files.**
 
 ```text
-按 https://github.com/wind127/thesis-review-kit 的 README 建好我的私有评审目录，核验模板和提示词，缺配置再问我，给我填写入口。
+Follow the README at https://github.com/wind127/thesis-review-kit to set up my private review folder. Verify the template and prompt, ask only for missing settings and show me where to start filling in the review.
 ```
 
-这是 Markdown 工具包，无需安装 Skill、Python 或配置密钥。手动使用或交给助手部署，步骤相同。
+The kit uses Markdown. You can follow the same steps yourself or with an assistant. No Skill installation, Python or API key is required.
 
-1. 在公开仓库之外新建本地私有目录 `my-checklist`。已有同名目录就换新目录，不覆盖已有评审记录。
-2. 将[评审记录模板](templates/review-record.md)和[首轮提示词](prompts/first-review.md)分别另存为 `review-record.md` 和 `first-review.md`。确认前者有五轮空表，后者能打开，返回两个文件的路径。
-3. 打开 `review-record.md`，从论文编号、受评日期和第一项贡献开始填写。[按五轮评审](#从一次评审开始)时再指定允许使用的稿件。部署期间不查找或上传论文。
+1. Create a private local directory named `my-checklist` outside the public repository. If that name is taken, choose a fresh directory to preserve existing review records.
+2. Save the [review template](templates/review-record.md) as `review-record.md` and the [first-pass prompt](prompts/first-review.md) as `first-review.md`. Verify that the template contains blank tables for all five passes and the prompt opens. Return both paths.
+3. Open `review-record.md` and start with the thesis ID, review date and first contribution. Specify an authorized manuscript when you [start the review](#start-a-review). During setup, do not search for or upload any thesis.
 
-### 可选练习
+### Optional practice
 
-打开[票据示例](examples/worked-review.md)，对照 12 行标注和输出。核对结果时，分清下面两条意见。
+Open the [receipt example](examples/worked-review.md) and compare the labels and predictions across all 12 rows. Notice how these two findings call for different actions.
 
-| 记录 | 能确定什么 | 下一步 |
-|---|---|---|
-| **R1 · 需改稿** | 87.5% 只算了清晰组。整批答对 9/12，即 75.0%。 | 在表 3 补合计，连同摘要和总结复查 PDF 第 2、7、9 页。 |
-| **R2 · 待补证** | 同一原始票据是否同时进入训练集和测试集，现有输出无法说明。 | 请作者提供原始票据编号与数据集划分清单，再回查第 6 页。 |
+| Record | What the evidence establishes | Next step |
+| --- | --- | --- |
+| **R1 · Revise the draft** | The 87.5% figure covers only clear receipts. The full batch scored 9/12, or 75.0%. | Add a total to Table 3. Recheck PDF pages 2, 7 and 9, including the abstract and conclusion. |
+| **R2 · Request evidence** | The available output cannot show whether any original receipt appears in both training and test sets. | Ask the author for the original receipt IDs and split lists, then revisit page 6. |
 
-## 从一次评审开始
+## Start a review
 
-1. 准备待评 PDF，记下版本和日期。只有 PDF 时可先检查论文内部是否一致。
-2. 在自己的 `review-record.md` 中填入稿件版本、PDF 页码与印刷页码。选择一项主要贡献，记录摘要原句、支撑它的表或段，以及比较条件。
-3. 手工评阅或把[首轮评审提示词](prompts/first-review.md)和论文交给获准读取材料的助手。涉及实验数值时，可再提供对应配置、日志或统计结果。
-4. 按[五轮实施方案](docs/review-method.md)扩展到全文。修订后，用同一条记录回查新页码和相关图表，记录关闭意见的依据。
+1. Prepare the PDF and record its version and date. With the PDF alone, start by checking internal consistency.
+2. In your own `review-record.md`, enter the manuscript version and both PDF and printed page numbers. Pick one main contribution. Record the exact claim from the abstract, the supporting table or paragraph and the comparison conditions.
+3. Review by hand or give the [first-pass prompt](prompts/first-review.md) and thesis to an assistant authorized to read them. For experimental results, include the corresponding configuration, logs or statistics if available.
+4. Apply the [five-pass method](docs/review-method.md) to the full manuscript. After revision, use the same record to check new page numbers, figures and tables. Document why each resolved issue can be closed.
 
-| 轮次 | 要回答的问题 |
-|---|---|
-| 全文主线 | 绪论提出的问题在哪里得到回答？摘要、方法章和总结对贡献的表述是否一致？ |
-| 方法与实验证据 | 这项比较用了哪些样本、指标和条件？读者可以依据什么材料核验数值？ |
-| 写作复核 | 段落有没有完成其论证任务？图表和公式是否提供了后文确实用到的信息？ |
-| 逐页检查 | 结论、图表、公式、引文能否在最终排版中定位并相互核对？ |
-| 修改复审 | 哪些意见已解决？哪些需要补材料？同一处更正是否同步到了摘要和总结？ |
+| Pass | Questions to answer |
+| --- | --- |
+| Overall argument | Where does the thesis answer the question from the introduction? Do the abstract, methods and conclusion describe the same contribution? |
+| Methods and evidence | Which samples, metrics and conditions went into the comparison? What materials let a reader verify the values? |
+| Writing | Does each paragraph do its part in the argument? Does the text use the information in its figures, tables and equations? |
+| Page by page | Can readers locate claims, figures, tables, equations and citations in the final layout and check them against each other? |
+| Revisions | What's resolved? What still needs evidence? Did the same correction reach the abstract and conclusion? |
 
-将每项发现分别标注为“已对照原始记录”“仅核对论文内部”或“现有材料不足”。具体格式和学位标准请按本校当期文件填写。
+Label each finding `已对照原始记录` (checked against original records), `仅核对论文内部` (checked within the thesis only) or `现有材料不足` (insufficient material). The CLI requires these exact Chinese values in `evidence_status`. Use your institution's current documents for formatting and degree requirements.
 
-## 可选的命令行交接
+## Optional command-line handoff
 
-继续使用 Markdown 即可完成五轮手工评审。需要把已核对的问题转交 [thesis-review-logic](https://github.com/wind127/thesis-review-logic) 时，可按[交接说明](docs/handoff.md)填写结构化记录。工具默认只显示编号、状态和指纹，确认后在新目录生成复核草稿和第五轮复查表。材料不足的记录保留为待补证，不自动判定为缺陷。
+Markdown alone is enough for all five passes. To send verified findings to [thesis-review-logic](https://github.com/wind127/thesis-review-logic), complete a structured record using the [handoff guide](docs/handoff.md). By default, the tool shows IDs, status, the issue count, counts by severity and a fingerprint. After confirmation it creates a review draft and a fifth-pass checklist in a fresh directory. Items with insufficient evidence stay open for more information.
 
-可用[票据示例](examples/worked-review.md)与[对应记录](examples/handoff.json)试跑。命令行部分需要 Python 3.10 或更高版本，仅用标准库。
+Try the [receipt example](examples/worked-review.md) and [matching record](examples/handoff.json). The CLI requires Python 3.10 or later and uses only the standard library.
 
-在 `scripts/handoff.py` 生成的 `recheck.md` 中，按手工编号找到复查办法和「文件 @ 位置」。材料不足的条目单列「待补证」，不生成问题编号。表格不复制原文摘录。请回到冻结材料核实，再填写复核证据和结论。仅含不可见字符的定位、理由或复查办法无法提交。
+In the `recheck.md` generated by `scripts/handoff.py`, look up each manual ID for its verification steps and “file @ location.” Items awaiting evidence appear in a separate **待补证** section without an issue ID. The table omits source excerpts. Return to the frozen material to verify it before recording the evidence and conclusion. A location, rationale or verification method containing only invisible characters will be rejected.
 
-[离线评测与复跑方法](evals/QUALITY.md)使用合成记录检查交接结果。
+The [offline evaluation and replay guide](evals/QUALITY.md) checks the handoff with synthetic records.
 
-## 方法来源
+## Method sources
 
-五轮流程整理自《硕士学位论文评审实施方案》。其中的构成检查、写作质量检查和同功能段落对读借鉴了《学位论文写作逻辑蒸馏与迁移实施方案 V2.0》。本仓库提供独立可用的操作说明与虚构练习材料。
+The five passes are adapted from *Implementation Plan for Reviewing Master's Theses* (《硕士学位论文评审实施方案》). The checks for structure and writing quality, and comparisons of paragraphs serving the same purpose, draw on *Implementation Plan for Distilling and Transferring Thesis Writing Logic V2.0* (《学位论文写作逻辑蒸馏与迁移实施方案 V2.0》). This repository provides self-contained instructions and fictional practice material.
 
-## 可选工具
+## Optional tools
 
-这些项目可以辅助其中一轮，使用本工具包时可以自由选择。
+Choose tools for the parts of the review where they help.
 
-- [Codex Thesis Review Skills](https://github.com/YeyeQian/codex-thesis-review-skills) 用于全文主线与章间衔接。
-- [K-Dense Peer Review](https://github.com/K-Dense-AI/scientific-agent-skills/blob/main/skills/peer-review/SKILL.md) 用于研究方法、证据与统计评审。
-- [ARIS Paper Claim Audit](https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep/blob/main/skills/paper-claim-audit/SKILL.md) 用于已有 LaTeX 稿件与实验输出的对照。
-- [Thesis Audit Reviewer](https://github.com/TashanGKD/tashan-research-skills/blob/main/skills/thesis-audit-reviewer/SKILL.md) 用于定位到页的审阅。
-- [RefChecker](https://github.com/markrussinovich/refchecker) 用于核对参考文献元数据，重要引文仍需对照被引原文。
+- [Codex Thesis Review Skills](https://github.com/YeyeQian/codex-thesis-review-skills) for the main argument and links between chapters.
+- [K-Dense Peer Review](https://github.com/K-Dense-AI/scientific-agent-skills/blob/main/skills/peer-review/SKILL.md) for methods, evidence and statistics.
+- [ARIS Paper Claim Audit](https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep/blob/main/skills/paper-claim-audit/SKILL.md) for comparing a LaTeX manuscript with experimental outputs.
+- [Thesis Audit Reviewer](https://github.com/TashanGKD/tashan-research-skills/blob/main/skills/thesis-audit-reviewer/SKILL.md) for page-specific review.
+- [RefChecker](https://github.com/markrussinovich/refchecker) for reference metadata. Check important citations against the original works.
 
-本项目原创文档、提示词和模板采用 [MIT 许可证](LICENSE)。链接项目各自按上游许可证分发。
+The [MIT license](LICENSE) covers the original documentation, prompts and templates in this repository. Linked projects retain their own licenses.

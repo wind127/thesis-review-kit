@@ -1,0 +1,75 @@
+# 硕士学位论文评审工具包 · Thesis Review Kit
+
+**摘要写着 87.5%，实验表里也找得到。为什么送审前还得改成 75.0%？**
+
+[English](README.md) · [逐条核算 12 张票据](examples/worked-review.md) · [复制评审模板](templates/review-record.md) · [使用首轮提示词](prompts/first-review.md) · [读五轮方案](docs/review-method.md)
+
+理工科硕士生自查或互审中文论文时，哪怕只有一份 PDF，也能用五轮评审模板把“数据有问题”写成可复查的意见，列明哪句结论、哪张表和哪几页要一起改。
+
+[![票据识别复算。清晰组 7 张正确，共 8 张。折痕组 2 张正确，共 4 张。整批 9 张正确，共 12 张，准确率为 75.0%。](docs/images/receipt-audit.svg)](examples/worked-review.md)
+
+## 建立自己的评审目录
+
+**一键部署 Prompt**　复制给能访问 GitHub 和本地文件的 AI 助手。
+
+```text
+按 https://github.com/wind127/thesis-review-kit 的 README.zh-CN.md 建好我的私有评审目录，核验模板和提示词，缺配置再问我，给我填写入口。
+```
+
+这是 Markdown 工具包，无需安装 Skill、Python 或配置密钥。手动使用或交给助手部署，步骤相同。
+
+1. 在公开仓库之外新建本地私有目录 `my-checklist`。已有同名目录就换新目录，不覆盖已有评审记录。
+2. 将[评审记录模板](templates/review-record.md)和[首轮提示词](prompts/first-review.md)分别另存为 `review-record.md` 和 `first-review.md`。确认前者有五轮空表，后者能打开，返回两个文件的路径。
+3. 打开 `review-record.md`，从论文编号、受评日期和第一项贡献开始填写。[按五轮评审](#从一次评审开始)时再指定允许使用的稿件。部署期间不查找或上传论文。
+
+### 可选练习
+
+打开[票据示例](examples/worked-review.md)，对照 12 行标注和输出。核对结果时，分清下面两条意见。
+
+| 记录 | 能确定什么 | 下一步 |
+|---|---|---|
+| **R1 · 需改稿** | 87.5% 只算了清晰组。整批答对 9/12，即 75.0%。 | 在表 3 补合计，连同摘要和总结复查 PDF 第 2、7、9 页。 |
+| **R2 · 待补证** | 同一原始票据是否同时进入训练集和测试集，现有输出无法说明。 | 请作者提供原始票据编号与数据集划分清单，再回查第 6 页。 |
+
+## 从一次评审开始
+
+1. 准备待评 PDF，记下版本和日期。只有 PDF 时可先检查论文内部是否一致。
+2. 在自己的 `review-record.md` 中填入稿件版本、PDF 页码与印刷页码。选择一项主要贡献，记录摘要原句、支撑它的表或段，以及比较条件。
+3. 手工评阅或把[首轮评审提示词](prompts/first-review.md)和论文交给获准读取材料的助手。涉及实验数值时，可再提供对应配置、日志或统计结果。
+4. 按[五轮实施方案](docs/review-method.md)扩展到全文。修订后，用同一条记录回查新页码和相关图表，记录关闭意见的依据。
+
+| 轮次 | 要回答的问题 |
+|---|---|
+| 全文主线 | 绪论提出的问题在哪里得到回答？摘要、方法章和总结对贡献的表述是否一致？ |
+| 方法与实验证据 | 这项比较用了哪些样本、指标和条件？读者可以依据什么材料核验数值？ |
+| 写作复核 | 段落有没有完成其论证任务？图表和公式是否提供了后文确实用到的信息？ |
+| 逐页检查 | 结论、图表、公式、引文能否在最终排版中定位并相互核对？ |
+| 修改复审 | 哪些意见已解决？哪些需要补材料？同一处更正是否同步到了摘要和总结？ |
+
+将每项发现分别标注为“已对照原始记录”“仅核对论文内部”或“现有材料不足”。具体格式和学位标准请按本校当期文件填写。
+
+## 可选的命令行交接
+
+继续使用 Markdown 即可完成五轮手工评审。需要把已核对的问题转交 [thesis-review-logic](https://github.com/wind127/thesis-review-logic) 时，可按[交接说明](docs/handoff.md)填写结构化记录。工具默认显示编号、状态、问题总数、按严重程度统计的数量和指纹，确认后在新目录生成复核草稿和第五轮复查表。材料不足的记录保留为待补证，不自动判定为缺陷。
+
+可用[票据示例](examples/worked-review.md)与[对应记录](examples/handoff.json)试跑。命令行部分需要 Python 3.10 或更高版本，仅用标准库。
+
+在 `scripts/handoff.py` 生成的 `recheck.md` 中，按手工编号找到复查办法和「文件 @ 位置」。材料不足的条目单列「待补证」，不生成问题编号。表格不复制原文摘录。请回到冻结材料核实，再填写复核证据和结论。仅含不可见字符的定位、理由或复查办法无法提交。
+
+[离线评测与复跑方法](evals/QUALITY.md)使用合成记录检查交接结果。
+
+## 方法来源
+
+五轮流程整理自《硕士学位论文评审实施方案》。其中的构成检查、写作质量检查和同功能段落对读借鉴了《学位论文写作逻辑蒸馏与迁移实施方案 V2.0》。本仓库提供独立可用的操作说明与虚构练习材料。
+
+## 可选工具
+
+这些项目可以辅助其中一轮，使用本工具包时可以自由选择。
+
+- [Codex Thesis Review Skills](https://github.com/YeyeQian/codex-thesis-review-skills) 用于全文主线与章间衔接。
+- [K-Dense Peer Review](https://github.com/K-Dense-AI/scientific-agent-skills/blob/main/skills/peer-review/SKILL.md) 用于研究方法、证据与统计评审。
+- [ARIS Paper Claim Audit](https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep/blob/main/skills/paper-claim-audit/SKILL.md) 用于已有 LaTeX 稿件与实验输出的对照。
+- [Thesis Audit Reviewer](https://github.com/TashanGKD/tashan-research-skills/blob/main/skills/thesis-audit-reviewer/SKILL.md) 用于定位到页的审阅。
+- [RefChecker](https://github.com/markrussinovich/refchecker) 用于核对参考文献元数据，重要引文仍需对照被引原文。
+
+本项目原创文档、提示词和模板采用 [MIT 许可证](LICENSE)。链接项目各自按上游许可证分发。
