@@ -2,7 +2,9 @@
 
 **摘要写着 87.5%，实验表里也找得到。为什么送审前还得改成 75.0%？**
 
-[English](README.md) · [逐条核算 12 张票据](examples/worked-review.md) · [复制评审模板](templates/review-record.md) · [使用首轮提示词](prompts/first-review.md) · [读五轮方案](docs/review-method.md)
+[English](README.md) · **简体中文** · [逐条核算 12 张票据](examples/worked-review.md) · [复制评审模板](templates/review-record.md) · [使用首轮提示词](prompts/first-review.md) · [读五轮方案](docs/review-method.md)
+
+![privacy](https://img.shields.io/badge/privacy-local--first-007f72?style=flat-square) ![format](https://img.shields.io/badge/format-5--Pass%20Templates-3265bc?style=flat-square) [![license](https://img.shields.io/badge/license-MIT-536579?style=flat-square)](LICENSE) [![Quality](https://github.com/wind127/thesis-review-kit/actions/workflows/quality.yml/badge.svg)](https://github.com/wind127/thesis-review-kit/actions/workflows/quality.yml)
 
 理工科硕士生自查或互审中文论文时，哪怕只有一份 PDF，也能用五轮评审模板把“数据有问题”写成可复查的意见，列明哪句结论、哪张表和哪几页要一起改。
 

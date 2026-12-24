@@ -2,7 +2,9 @@
 
 **The abstract says 87.5%, and that number is in the results table. Why should it be 75.0% before submission?**
 
-[简体中文](README.zh-CN.md) · [Check all 12 receipts](examples/worked-review.md) · [Copy the review template](templates/review-record.md) · [Use the first-pass prompt](prompts/first-review.md) · [Read the five-pass method](docs/review-method.md)
+**English** · [简体中文](README.zh-CN.md) · [Check all 12 receipts](examples/worked-review.md) · [Copy the review template](templates/review-record.md) · [Use the first-pass prompt](prompts/first-review.md) · [Read the five-pass method](docs/review-method.md)
+
+![privacy](https://img.shields.io/badge/privacy-local--first-007f72?style=flat-square) ![format](https://img.shields.io/badge/format-5--Pass%20Templates-3265bc?style=flat-square) [![license](https://img.shields.io/badge/license-MIT-536579?style=flat-square)](LICENSE) [![Quality](https://github.com/wind127/thesis-review-kit/actions/workflows/quality.yml/badge.svg)](https://github.com/wind127/thesis-review-kit/actions/workflows/quality.yml)
 
 Reviewing a Chinese master's thesis in science or engineering, your own or a peer's? Even with just a PDF, you can turn “the numbers look wrong” into a finding someone can verify. The five-pass template records which claim, table and pages need to change together.
 
