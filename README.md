@@ -1,28 +1,29 @@
 # Thesis Review Kit
 
-**The abstract says 87.5%, and that number is in the results table. Why should it be 75.0% before submission?**
-
 **English** · [简体中文](README.zh-CN.md) · [Check all 12 receipts](examples/worked-review.md) · [Copy the review template](templates/review-record.md) · [Use the first-pass prompt](prompts/first-review.md) · [Read the five-pass method](docs/review-method.md)
 
-![privacy](https://img.shields.io/badge/privacy-local--first-007f72?style=flat-square) ![format](https://img.shields.io/badge/format-5--Pass%20Templates-3265bc?style=flat-square) [![license](https://img.shields.io/badge/license-MIT-536579?style=flat-square)](LICENSE) [![Quality](https://github.com/wind127/thesis-review-kit/actions/workflows/quality.yml/badge.svg)](https://github.com/wind127/thesis-review-kit/actions/workflows/quality.yml)
+**The abstract says 87.5%. The table agrees. Four receipts are missing from the calculation.**
 
-Reviewing a Chinese master's thesis in science or engineering, your own or a peer's? Even with just a PDF, you can turn “the numbers look wrong” into a finding someone can verify. The five-pass template records which claim, table and pages need to change together.
+Reviewing a Chinese STEM master’s thesis? Use a five-pass Markdown template to trace a claim back to its evidence and record every page that needs a correction, even if all you have is a PDF.
 
 [![Receipt recognition audit. The model got 7 of 8 clear receipts and 2 of 4 creased receipts right, for 9 of 12 overall or 75.0% accuracy.](docs/images/receipt-audit.svg)](examples/worked-review.md)
+
+**Check the denominator.** Clear receipts scored 7/8. Creased receipts scored 2/4. The full batch scored **9/12 = 75.0%**. [Verify all 12 rows](examples/worked-review.md).
 
 ## Create a private review folder
 
 **Give this prompt to an assistant with access to GitHub and local files.**
 
 ```text
-Follow the README at https://github.com/wind127/thesis-review-kit to set up my private review folder. Verify the template and prompt, ask only for missing settings and show me where to start filling in the review.
+Set up a private folder from https://github.com/wind127/thesis-review-kit and verify the five review tables and first-pass prompt.
 ```
 
-The kit uses Markdown. You can follow the same steps yourself or with an assistant. No Skill installation, Python or API key is required.
+**By hand** · Save these two files in a fresh private folder outside the repository. A Markdown editor is enough. No Python, API key or skill installation is needed.
 
-1. Create a private local directory named `my-checklist` outside the public repository. If that name is taken, choose a fresh directory to preserve existing review records.
-2. Save the [review template](templates/review-record.md) as `review-record.md` and the [first-pass prompt](prompts/first-review.md) as `first-review.md`. Verify that the template contains blank tables for all five passes and the prompt opens. Return both paths.
-3. Open `review-record.md` and start with the thesis ID, review date and first contribution. Specify an authorized manuscript when you [start the review](#start-a-review). During setup, do not search for or upload any thesis.
+1. [Review record](templates/review-record.md) → `my-checklist/review-record.md`. Check for five blank tables. Start with the thesis ID, review date and first contribution.
+2. [First-pass prompt](prompts/first-review.md) → `my-checklist/first-review.md`. Check that it opens. Only provide a manuscript when you [start an authorized review](#start-a-review).
+
+Keep existing reviews intact. During setup, skip manuscript searches and uploads and return the two new paths.
 
 ### Optional practice
 
@@ -75,3 +76,7 @@ Choose tools for the parts of the review where they help.
 - [RefChecker](https://github.com/markrussinovich/refchecker) for reference metadata. Check important citations against the original works.
 
 The [MIT license](LICENSE) covers the original documentation, prompts and templates in this repository. Linked projects retain their own licenses.
+
+---
+
+![privacy](https://img.shields.io/badge/privacy-local--first-007f72?style=flat-square) ![format](https://img.shields.io/badge/format-5--Pass%20Templates-3265bc?style=flat-square) [![license](https://img.shields.io/badge/license-MIT-536579?style=flat-square)](LICENSE) [![Quality](https://github.com/wind127/thesis-review-kit/actions/workflows/quality.yml/badge.svg)](https://github.com/wind127/thesis-review-kit/actions/workflows/quality.yml)

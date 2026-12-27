@@ -1,28 +1,29 @@
 # 硕士学位论文评审工具包 · Thesis Review Kit
 
-**摘要写着 87.5%，实验表里也找得到。为什么送审前还得改成 75.0%？**
-
 [English](README.md) · **简体中文** · [逐条核算 12 张票据](examples/worked-review.md) · [复制评审模板](templates/review-record.md) · [使用首轮提示词](prompts/first-review.md) · [读五轮方案](docs/review-method.md)
 
-![privacy](https://img.shields.io/badge/privacy-local--first-007f72?style=flat-square) ![format](https://img.shields.io/badge/format-5--Pass%20Templates-3265bc?style=flat-square) [![license](https://img.shields.io/badge/license-MIT-536579?style=flat-square)](LICENSE) [![Quality](https://github.com/wind127/thesis-review-kit/actions/workflows/quality.yml/badge.svg)](https://github.com/wind127/thesis-review-kit/actions/workflows/quality.yml)
+**摘要写 87.5%，实验表也写 87.5%。还有四张票据算进去了吗？**
 
-理工科硕士生自查或互审中文论文时，哪怕只有一份 PDF，也能用五轮评审模板把“数据有问题”写成可复查的意见，列明哪句结论、哪张表和哪几页要一起改。
+理工科硕士生自查或互审中文论文时，用五轮评审模板从一句结论追到原表。哪怕只有 PDF，也能标清改哪里、凭什么改、哪些材料还得补。
 
 [![票据识别复算。清晰组 7 张正确，共 8 张。折痕组 2 张正确，共 4 张。整批 9 张正确，共 12 张，准确率为 75.0%。](docs/images/receipt-audit.svg)](examples/worked-review.md)
+
+**先看分母。** 清晰组答对 7/8，折痕组答对 2/4。整批合起来是 **9/12 = 75.0%**。[逐条复核 12 张票据](examples/worked-review.md)
 
 ## 建立自己的评审目录
 
 **一键部署 Prompt**　复制给能访问 GitHub 和本地文件的 AI 助手。
 
 ```text
-按 https://github.com/wind127/thesis-review-kit 的 README.zh-CN.md 建好我的私有评审目录，核验模板和提示词，缺配置再问我，给我填写入口。
+按 https://github.com/wind127/thesis-review-kit 新建私有评审目录，核验五轮空表和首轮提示词并给我路径。
 ```
 
-这是 Markdown 工具包，无需安装 Skill、Python 或配置密钥。手动使用或交给助手部署，步骤相同。
+**手动使用**　只需把下面两个文件另存到仓库外的新建私有目录。用 Markdown 编辑器即可，无需 Python、密钥或技能。
 
-1. 在公开仓库之外新建本地私有目录 `my-checklist`。已有同名目录就换新目录，不覆盖已有评审记录。
-2. 将[评审记录模板](templates/review-record.md)和[首轮提示词](prompts/first-review.md)分别另存为 `review-record.md` 和 `first-review.md`。确认前者有五轮空表，后者能打开，返回两个文件的路径。
-3. 打开 `review-record.md`，从论文编号、受评日期和第一项贡献开始填写。[按五轮评审](#从一次评审开始)时再指定允许使用的稿件。部署期间不查找或上传论文。
+1. [评审记录模板](templates/review-record.md) → `my-checklist/review-record.md`。确认有五轮空表，先填论文编号、受评日期和第一项贡献。
+2. [首轮提示词](prompts/first-review.md) → `my-checklist/first-review.md`。确认能打开，等[开始评审](#从一次评审开始)时再指定获准使用的稿件。
+
+遇到同名目录另选新路径，保留已有评审。部署时不查找或上传论文，返回新建的两个文件路径。
 
 ### 可选练习
 
@@ -75,3 +76,7 @@
 - [RefChecker](https://github.com/markrussinovich/refchecker) 用于核对参考文献元数据，重要引文仍需对照被引原文。
 
 本项目原创文档、提示词和模板采用 [MIT 许可证](LICENSE)。链接项目各自按上游许可证分发。
+
+---
+
+![privacy](https://img.shields.io/badge/privacy-local--first-007f72?style=flat-square) ![format](https://img.shields.io/badge/format-5--Pass%20Templates-3265bc?style=flat-square) [![license](https://img.shields.io/badge/license-MIT-536579?style=flat-square)](LICENSE) [![Quality](https://github.com/wind127/thesis-review-kit/actions/workflows/quality.yml/badge.svg)](https://github.com/wind127/thesis-review-kit/actions/workflows/quality.yml)
