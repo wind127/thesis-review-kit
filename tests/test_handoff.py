@@ -32,6 +32,12 @@ class HandoffTests(unittest.TestCase):
                                for rule, status in [("R13-04","PENDING"), ("R07-02","BLOCKED"), ("R01-01","PENDING")]])
         self.save_review()
 
+    def test_pending_note_is_not_a_blank_ledger(self):
+        self.review["decisions"][0]["reason"] = "Existing reviewer note"
+        self.save_review()
+        with self.assertRaises(handoff.HandoffError):
+            handoff.build(self.run_dir, self.record)
+
     def save_review(self):
         (self.run_dir / "review.json").write_text(json.dumps(self.review), encoding="utf-8")
 

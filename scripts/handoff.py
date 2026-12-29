@@ -83,6 +83,7 @@ def build(run, record):
     rules = {item["rule_id"]: item for item in review["decisions"]}
     require(len(rules) == len(review["decisions"]) and all(
         row["status"] in ("PENDING", "BLOCKED") and not row["issue_ids"] and not row["evidence"]
+        and (row["status"] == "BLOCKED" or row["reason"] == "")
         for row in rules.values()), "原始台账含重复规则或已有判断。")
     require(set(form) == {"format", "scope_note", "review_mode", "records"}
             and form["format"] == "thesis-review-kit.v1" and text(form["scope_note"])
