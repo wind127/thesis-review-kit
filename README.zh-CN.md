@@ -10,20 +10,22 @@
 
 **先看分母。** 清晰组答对 7/8，折痕组答对 2/4。整批合起来是 **9/12 = 75.0%**。[逐条复核 12 张票据](examples/worked-review.md)
 
-## 建立自己的评审目录
+<a id="建立自己的评审目录"></a>
+
+## 快速开始
 
 **一键部署 Prompt**　复制给能访问 GitHub 和本地文件的 AI 助手。
 
 ```text
-按 https://github.com/wind127/thesis-review-kit 新建私有评审目录，核验五轮空表和首轮提示词并给我路径。
+请从 https://github.com/wind127/thesis-review-kit 将两份 Markdown 原文保存到新建的私有目录，核验五轮空表和首轮提示词并返回两个文件路径，全程不读取论文。
 ```
 
-**手动使用**　只需把下面两个文件另存到仓库外的新建私有目录。用 Markdown 编辑器即可，无需 Python、密钥或技能。
+**手动使用**　在仓库外新建私有目录 `my-checklist`。分别点下面的「原文」，按给出的文件名另存为 UTF-8 纯文本，确认 `.md` 后面没有多出 `.txt` 或 `.html`。用 Markdown 编辑器即可。
 
-1. [评审记录模板](templates/review-record.md) → `my-checklist/review-record.md`。确认有五轮空表，先填论文编号、受评日期和第一项贡献。
-2. [首轮提示词](prompts/first-review.md) → `my-checklist/first-review.md`。确认能打开，等[开始评审](#从一次评审开始)时再指定获准使用的稿件。
+1. [评审记录模板](templates/review-record.md) · [原文](https://raw.githubusercontent.com/wind127/thesis-review-kit/main/templates/review-record.md) → `review-record.md`。确认五轮评审各有一张空表。
+2. [首轮提示词](prompts/first-review.md) · [原文](https://raw.githubusercontent.com/wind127/thesis-review-kit/main/prompts/first-review.md) → `first-review.md`。打开文件，确认标题是「首轮评审提示词」。
 
-遇到同名目录另选新路径，保留已有评审。部署时不查找或上传论文，返回新建的两个文件路径。
+遇到同名目录另选新路径，保留已有评审。部署无需 Python、密钥、技能或论文，等[开始评审](#从一次评审开始)时再指定获准使用的稿件。
 
 ### 可选练习
 

@@ -10,20 +10,22 @@ Reviewing a Chinese STEM master’s thesis? Use a five-pass Markdown template to
 
 **Check the denominator.** Clear receipts scored 7/8. Creased receipts scored 2/4. The full batch scored **9/12 = 75.0%**. [Verify all 12 rows](examples/worked-review.md).
 
-## Create a private review folder
+<a id="create-a-private-review-folder"></a>
+
+## Quick start
 
 **Give this prompt to an assistant with access to GitHub and local files.**
 
 ```text
-Set up a private folder from https://github.com/wind127/thesis-review-kit and verify the five review tables and first-pass prompt.
+From https://github.com/wind127/thesis-review-kit, save the two raw Markdown files in a new private folder without opening any manuscripts, verify the five blank tables and the first-pass prompt, then return both paths.
 ```
 
-**By hand** · Save these two files in a fresh private folder outside the repository. A Markdown editor is enough. No Python, API key or skill installation is needed.
+**By hand** · Create a private folder named `my-checklist` outside the repository. Open each **Raw** link below and save the plain text as UTF-8 with the exact `.md` filename. Check that your browser didn't append `.txt` or `.html`. A Markdown editor is enough.
 
-1. [Review record](templates/review-record.md) → `my-checklist/review-record.md`. Check for five blank tables. Start with the thesis ID, review date and first contribution.
-2. [First-pass prompt](prompts/first-review.md) → `my-checklist/first-review.md`. Check that it opens. Only provide a manuscript when you [start an authorized review](#start-a-review).
+1. [Review record](templates/review-record.md) · [Raw](https://raw.githubusercontent.com/wind127/thesis-review-kit/main/templates/review-record.md) → `review-record.md`. Look for five blank tables, one per review pass.
+2. [First-pass prompt](prompts/first-review.md) · [Raw](https://raw.githubusercontent.com/wind127/thesis-review-kit/main/prompts/first-review.md) → `first-review.md`. Open it and check for the heading **首轮评审提示词**.
 
-Keep existing reviews intact. During setup, skip manuscript searches and uploads and return the two new paths.
+If the folder exists, choose a new name. Setup needs no Python, API key, skill installation or manuscript. Only provide a thesis when you [start an authorized review](#start-a-review).
 
 ### Optional practice
 
