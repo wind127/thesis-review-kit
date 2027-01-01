@@ -38,6 +38,53 @@ class HandoffTests(unittest.TestCase):
         with self.assertRaises(handoff.HandoffError):
             handoff.build(self.run_dir, self.record)
 
+    def test_malformed_unused_decisions_stop_preview(self):
+        original = (self.run_dir / "review.json").read_bytes()
+        for field, values in (("scope_note", (False, [], None)),
+                              ("evidence", (False, {}, None)),
+                              ("issue_ids", (0, "", None)),
+                              ("rule_id", ([], "R99-99", None)),
+                              ("reason", (0, [], None))):
+            for value in values:
+                with self.subTest(field=field, value=value):
+                    draft = json.loads(original)
+                    row = draft["decisions"][-1]
+                    if field == "scope_note":
+                        draft[field] = value
+                    else:
+                        row[field] = value
+                        if field == "reason":
+                            row["status"] = "BLOCKED"
+                    self.review = draft
+                    self.save_review()
+                    with self.assertRaises(handoff.HandoffError):
+                        handoff.build(self.run_dir, self.record)
+                    self.assertFalse(self.out.exists())
+
+    def test_same_rule_keeps_individual_citations_and_first_seen_order(self):
+        data = json.loads(self.record.read_bytes())
+        issue, gap = data["records"]
+        first, second = issue["evidence"]
+        extra = dict(second, locator="另一页")
+        shared = dict(reversed(list(second.items())))
+        another = dict(issue, manual_id="R3", issue=dict(issue["issue"], id="I-002"),
+                       evidence=[shared, extra, first])
+        gap["rule_id"] = "R01-01"
+        gap["evidence"] = [first]
+        self.review["decisions"][1]["reason"] = "Missing input categories: experiment"
+        self.save_review()
+        data["records"].append(another)
+        self.record.write_text(json.dumps(data), encoding="utf-8")
+        summary, files = handoff.build(self.run_dir, self.record)
+        review = json.loads(files["review.json"])
+        self.assertEqual(summary["issues"], 2)
+        self.assertEqual(review["decisions"][0]["issue_ids"], ["I-001", "I-002"])
+        self.assertEqual(review["decisions"][0]["evidence"], [first, second, extra])
+        self.assertEqual(review["decisions"][2]["evidence"], [first])
+        self.assertEqual(review["issues"][0]["evidence"], [first, second])
+        self.assertEqual(review["issues"][1]["evidence"], [second, extra, first])
+        self.assertEqual(review["decisions"][1]["reason"], "Missing input categories: experiment")
+
     def save_review(self):
         (self.run_dir / "review.json").write_text(json.dumps(self.review), encoding="utf-8")
 

@@ -72,37 +72,53 @@ def render_review(review):
     return ("{\n" + ",\n".join(fields) + "\n}\n").encode("utf-8")
 
 
+def blank_decisions(review):
+    require(review.get("review_mode") == "not_started" and review.get("issues") == []
+            and review.get("scope_note") == "", "请使用 prepare 生成的未评审台账，已有意见不能覆盖。")
+    rows = review.get("decisions")
+    require(isinstance(rows, list) and rows, "原始台账缺少规则。")
+    rules = {}
+    for row in rows:
+        require(isinstance(row, dict), "原始台账的规则格式有误。")
+        rule = row.get("rule_id")
+        require(text(rule) and re.fullmatch(r"R(0[1-9]|1[0-6])-0[1-4]", rule) and rule not in rules,
+                "原始台账含重复或无效的规则编号。")
+        require(row.get("status") in ("PENDING", "BLOCKED")
+                and row.get("issue_ids") == [] and row.get("evidence") == []
+                and isinstance(row.get("reason"), str)
+                and (row["status"] == "BLOCKED" or row["reason"] == ""),
+                "原始台账含已有判断或字段类型有误。")
+        rules[rule] = row
+    return rules
+
+
 def build(run, record):
     manifest_bytes, manifest = load(run / "manifest.json")
     review_bytes, review = load(run / "review.json")
     record_bytes, form = load(record)
     digest = sha256(manifest_bytes).hexdigest()
     require(review["manifest_sha256"] == digest, "冻结清单与台账不匹配。")
-    require(review["review_mode"] == "not_started" and review["issues"] == [] and not review["scope_note"],
-            "请使用 prepare 生成的未评审台账，已有意见不能覆盖。")
-    rules = {item["rule_id"]: item for item in review["decisions"]}
-    require(len(rules) == len(review["decisions"]) and all(
-        row["status"] in ("PENDING", "BLOCKED") and not row["issue_ids"] and not row["evidence"]
-        and (row["status"] == "BLOCKED" or row["reason"] == "")
-        for row in rules.values()), "原始台账含重复规则或已有判断。")
+    rules = blank_decisions(review)
     require(set(form) == {"format", "scope_note", "review_mode", "records"}
             and form["format"] == "thesis-review-kit.v1" and text(form["scope_note"])
             and form["review_mode"] == "human-assisted", "需要手工评审范围和实际评审方式。")
     require(isinstance(form["records"], list) and 1 <= len(form["records"]) <= 200, "需要 1 至 200 项记录。")
     assets = set()
+    require(isinstance(manifest.get("assets"), list) and manifest["assets"], "冻结清单缺少文件。")
     for asset in manifest["assets"]:
         path = asset["path"]
         require(text(path) and path not in assets, "冻结清单文件路径为空或重复，请重新准备清单。")
         assets.add(path)
     review.update(scope_note=form["scope_note"], review_mode=form["review_mode"])
     issue_ids, manual_ids, grouped, links = set(), set(), {}, []
+    citations_by_rule = {}
     for item in form["records"]:
         manual = item["manual_id"]
         rule = item["rule_id"]
         require(re.fullmatch(r"[A-Za-z][A-Za-z0-9-]{0,39}", manual) and manual not in manual_ids,
                 "手工编号重复或格式不符。")
         manual_ids.add(manual)
-        require(rule in rules and re.fullmatch(r"R[0-9]{2}-[0-9]{2}", rule), "规则编号不在本次台账内。")
+        require(text(rule) and rule in rules, "规则编号不在本次台账内。")
         level = item["evidence_status"]
         require(level in ("已对照原始记录", "仅核对论文内部", "现有材料不足") and text(item["reason"]),
                 "请填写模板中的证据状态和具体理由。")
@@ -114,13 +130,19 @@ def build(run, record):
         evidence = item["evidence"]
         require(isinstance(evidence, list) and (blocked or evidence), "提出问题须提供证据。")
         seen = set()
+        citations = citations_by_rule.setdefault(rule, set())
         for source in evidence:
             require(set(source) == {"path", "kind", "locator", "excerpt"} and source["path"] in assets
                     and source["kind"] in ("text", "artifact") and text(source["locator"]) and text(source["excerpt"]),
                     "证据必须指向清单中的文件，含定位和原文或实物观察。")
-            citation = tuple(source[name].strip() for name in ("path", "kind", "locator", "excerpt"))
+            raw = tuple(source[name] for name in ("path", "kind", "locator", "excerpt"))
+            citation = tuple(value.strip() for value in raw)
             require(citation not in seen, "同一手工记录中有重复证据。")
             seen.add(citation)
+            # Merge exact repeats on the decision. Each issue retains its original evidence.
+            if raw not in citations:
+                citations.add(raw)
+                decision["evidence"].append(source)
         required = {"manual_id", "rule_id", "evidence_status", "reason", "evidence"}
         require(set(item) == (required if blocked else required | {"issue"}), "待补证项不得包含缺陷，其他项须填写 issue。")
         issue_id = "—"
@@ -137,8 +159,9 @@ def build(run, record):
             decision["issue_ids"].append(issue_id)
         decision["status"] = status
         decision["reason"] = (decision["reason"] + "\n" + manual + " · " + level + " · " + item["reason"]).strip()
-        decision["evidence"].extend(source for source in evidence if source not in decision["evidence"])
         links.append((manual, rule, issue_id, status))
+    require(all(text(row["reason"]) for row in rules.values() if row["status"] == "BLOCKED"),
+            "阻断规则缺少材料缺口说明，请重新准备台账。")
     fingerprint = sha256(manifest_bytes + b"\0" + review_bytes + b"\0" + record_bytes).hexdigest()
     lines = ["# 第五轮复查表", "", f"冻结清单 \u0060{digest}\u0060", "", f"交接指纹 \u0060{fingerprint}\u0060", "",
              "按问题编号回查 review.json。补证项保留材料缺口。请另行核实修改，不自动关闭。", "",
